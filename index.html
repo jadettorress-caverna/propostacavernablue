@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta · Caverna Azul · Jade Torres</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #0D1B3E;
+    --blue-mid: #1A3A6E;
+    --blue-light: rgba(13,27,62,0.08);
+    --blue-border: rgba(26,58,110,0.25);
+    --blue-bright: #C9A84C;
+    --gold: #C9A84C;
+    --gold-light: rgba(201,168,76,0.12);
+    --ink: #0A0F1E;
+    --ink-2: #1A2740;
+    --muted: #7A8BA8;
+    --line: rgba(13,27,62,0.12);
+    --surface: #F4F6FA;
+    --card: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 15px;
+    font-weight: 400;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: #0D1B3E;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(26,58,110,0.6) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(74,127,212,0.3) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .header-inner { position: relative; z-index: 2; }
+
+  .header-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .header-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 0.65rem;
+  }
+
+  .header-title em { color: var(--blue-bright); font-style: italic; }
+
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.15);
+    border: 0.5px solid rgba(201,168,76,0.35);
+    border-radius: 30px;
+    padding: 6px 18px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ── TABS ── */
+  .tabs-nav {
+    background: var(--card);
+    border-bottom: 0.5px solid var(--line);
+    display: flex;
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 1.5rem;
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 1.1rem 1.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tab-btn:hover { color: var(--blue-mid); }
+  .tab-btn.active { color: #1A3A6E; border-bottom-color: #C9A84C; }
+
+  .tab-num {
+    font-size: 10px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    border-radius: 20px;
+    padding: 1px 7px;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  .tab-btn.active .tab-num {
+    background: var(--blue-light);
+    border-color: var(--blue-border);
+    color: var(--blue-mid);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── SECTION ── */
+  .section { max-width: 860px; margin: 0 auto; padding: 3.5rem 2rem 4rem; }
+
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--blue-mid);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title em { color: var(--blue-mid); font-style: italic; }
+
+  .section-sub {
+    font-size: 14px;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  /* ── APRESENTAÇÃO ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 2rem;
+  }
+
+  @media (max-width: 620px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .about-card {
+    background: var(--card);
+    border: 0.5px solid var(--line);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .about-card.featured {
+    border-color: var(--blue-border);
+    background: linear-gradient(135deg, #fff 60%, var(--blue-light));
+    grid-column: span 2;
+  }
+
+  @media (max-width: 620px) { .about-card.featured { grid-column: span 1; } }
+
+  .about-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .about-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .about-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .about-text strong { color: var(--ink); font-weight: 500; }
+
+  .about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-size: 11px;
+    background: var(--blue-light);
+    border: 0.5px solid var(--blue-border);
+    color: var(--blue-mid);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-weight: 500;
+  }
+
+  /* ── 12 ETAPAS ── */
+  .etapas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  @media (max-width: 580px) { .etapas-grid { grid-template-columns: 1fr; } }
+
+  .etapa-card {
+    background: var(--card);
+    border: 0.5px solid var(--line);
+    border-radius: 10px;
+    padding: 1.1rem 1.1rem 1rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .etapa-card:hover {
+    border-color: var(--blue-border);
+    box-shadow: 0 2px 12px rgba(13,27,62,0.07);
+  }
+
+  .etapa-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue-border);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 32px;
+    margin-top: 2px;
+  }
+
+  .etapa-body {}
+
+  .etapa-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+  }
+
+  .etapa-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+
+  .etapa-card.final {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #fff 60%, rgba(201,168,76,0.06));
+    grid-column: span 2;
+  }
+
+  @media (max-width: 580px) { .etapa-card.final { grid-column: span 1; } }
+
+  .etapa-card.final .etapa-num { color: var(--gold); }
+
+  /* ── CASOS DE SUCESSO ── */
+  .casos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 640px) { .casos-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 400px) { .casos-grid { grid-template-columns: 1fr; } }
+
+  .caso-card {
+    background: var(--card);
+    border: 0.5px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .caso-card:hover {
+    border-color: var(--blue-border);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(13,27,62,0.1);
+  }
+
+  .caso-foto {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #e8edf5, #c8d4e8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .caso-foto-placeholder {
+    font-size: 32px;
+    opacity: 0.3;
+  }
+
+  .caso-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .caso-info {
+    padding: 0.85rem 1rem;
+  }
+
+  .caso-nicho {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--blue-mid);
+    font-weight: 500;
+    margin-bottom: 0.2rem;
+  }
+
+  .caso-nome {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .caso-resultado {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+    font-weight: 300;
+  }
+
+  .caso-placeholder-text {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    opacity: 0.6;
+  }
+
+  /* ── PLANO DE PAGAMENTO ── */
+  .plano-hero {
+    background: #0D1B3E;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .plano-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 120%, rgba(74,127,212,0.3) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .plano-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
+  }
+
+  .plano-label {
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .plano-valor {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(48px, 8vw, 72px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 0.35rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .plano-valor span {
+    font-size: 24px;
+    font-weight: 400;
+    vertical-align: super;
+    margin-right: 4px;
+    opacity: 0.7;
+  }
+
+  .plano-parcela {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+    margin-bottom: 1.25rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .plano-duracao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(201,168,76,0.15);
+    border: 0.5px solid rgba(201,168,76,0.3);
+    border-radius: 30px;
+    padding: 5px 16px;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    position: relative;
+    z-index: 1;
+  }
+
+  .entregas-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 540px) { .entregas-grid { grid-template-columns: 1fr; } }
+
+  .entrega-item {
+    background: var(--card);
+    border: 0.5px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .entrega-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--blue-light);
+    border: 0.5px solid var(--blue-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .entrega-text {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+
+  .entrega-text .badge {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--gold-light);
+    border: 0.5px solid rgba(201,168,76,0.3);
+    color: #9a7a2a;
+    border-radius: 10px;
+    padding: 1px 8px;
+    margin-left: 5px;
+    vertical-align: middle;
+    font-weight: 500;
+  }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: #0D1B3E;
+    padding: 2.25rem 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 10%; right: 10%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .footer-logo em { color: var(--blue-bright); font-style: italic; }
+  .footer-sub { font-size: 11px; color: rgba(255,255,255,0.28); letter-spacing: 0.12em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <p class="header-eyebrow">Jade Torres · Caverna das Guerreiras</p>
+    <h1 class="header-title">Mentoria <em>Caverna Azul</em><br>× Projeto Digital</h1>
+    <p class="header-sub">Proposta de mentoria · construção do projeto</p>
+    <span class="header-badge">✦ Caverna das Guerreiras · Jade Torres</span>
+  </div>
+</header>
+
+<nav class="tabs-nav">
+  <button class="tab-btn active" onclick="showTab('apresentacao', this)">
+    <span class="tab-num">01</span> Quem sou eu
+  </button>
+  <button class="tab-btn" onclick="showTab('etapas', this)">
+    <span class="tab-num">02</span> Método Caverna Azul
+  </button>
+  <button class="tab-btn" onclick="showTab('casos', this)">
+    <span class="tab-num">03</span> Casos de sucesso
+  </button>
+  <button class="tab-btn" onclick="showTab('pagamento', this)">
+    <span class="tab-num">04</span> Plano de pagamento
+  </button>
+</nav>
+
+<!-- PAINEL 1: APRESENTAÇÃO -->
+<div class="tab-panel active" id="panel-apresentacao">
+  <div class="section">
+    <p class="section-eyebrow">Seção 01</p>
+    <h2 class="section-title">Boas-vindas +<br><em>Quem sou eu</em></h2>
+    <p class="section-sub">Antes de começar, é importante você saber com quem está construindo o seu projeto.</p>
+
+    <div class="about-grid">
+      <div class="about-card featured">
+        <p class="about-label">Apresentação</p>
+        <p class="about-title">Jade Torres — Estrategista de Comunicação Editorial</p>
+        <p class="about-text">
+          Sou mentora e estrategista de comunicação editorial. Fundadora do movimento <strong>Caverna das Guerreiras</strong>.<br><br>
+          Não atuo como criadora de conteúdo — atuo como <strong>arquiteta de método</strong>. Transformo experiência acumulada em sistema estruturado de comunicação que conecta, posiciona e vende.<br><br>
+          Ensino mulheres 35+ a transformarem seu conhecimento e repertório de vida em <strong>projetos digitais de alto valor</strong>, através de comunicação editorial e estratégica.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Comunicação Editorial</span>
+          <span class="tag">Posicionamento Digital</span>
+          <span class="tag">Método Autoral</span>
+          <span class="tag">Projeto Digital</span>
+          <span class="tag">Mulheres 35+</span>
+        </div>
+      </div>
+
+      <div class="about-card">
+        <p class="about-label">Para quem é</p>
+        <p class="about-title">Você tem bagagem.<br>Falta embalar.</p>
+        <p class="about-text">
+          Mulheres entre 35 e 55 anos, consolidadas no offline, invisíveis no digital.<br><br>
+          Têm conhecimento e repertório de vida, mas ainda não transformaram isso em um <strong>projeto digital estruturado</strong> que gera autoridade, legado e escala.<br><br>
+          Querem elegância e profundidade — sem abrir mão disso para viralizar.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <p class="about-label">O que você vai construir</p>
+        <p class="about-title">Seu projeto digital com método, identidade e estrutura.</p>
+        <p class="about-text">
+          Em 12 etapas guiadas, você vai sair com:<br><br>
+          <strong>Método autoral</strong> definido e documentado.<br>
+          <strong>Produto digital</strong> estruturado e hospedado.<br>
+          <strong>Presença digital</strong> com identidade real.<br>
+          <strong>Primeiros conteúdos</strong> publicados com estratégia.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAINEL 2: ETAPAS -->
+<div class="tab-panel" id="panel-etapas">
+  <div class="section">
+    <p class="section-eyebrow">Seção 02</p>
+    <h2 class="section-title">Programa <em>Meu Projeto Digital</em></h2>
+    <p class="section-sub">Cada etapa tem um entregável claro. Você não sai de uma sem ter avançado na próxima.</p>
+
+    
+  <div style="margin-bottom:2.5rem;">
+    <p style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:#1A3A6E;font-weight:500;margin-bottom:0.5rem;">O modelo que você vai construir</p>
+    <p style="font-size:14px;color:#6B7FA0;font-weight:300;margin-bottom:1.5rem;line-height:1.6;">As 12 etapas constroem cada dimensão do seu negócio digital — do posicionamento às vendas.</p>
+
+    <div style="background:#F6F8FB;border:0.5px solid rgba(13,27,62,0.12);border-radius:20px;padding:2.5rem 1.5rem;position:relative;overflow:hidden;">
+
+      <!-- Círculos decorativos de fundo -->
+      <div style="position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:400px;border-radius:50%;border:0.5px solid rgba(26,58,110,0.08);pointer-events:none;"></div>
+      <div style="position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:280px;height:280px;border-radius:50%;border:0.5px solid rgba(26,58,110,0.06);pointer-events:none;"></div>
+
+      <!-- CENTRO -->
+      <div style="text-align:center;margin-bottom:2.5rem;position:relative;z-index:1;">
+        <div style="display:inline-flex;flex-direction:column;align-items:center;background:#0D1B3E;border-radius:50%;width:148px;height:148px;justify-content:center;box-shadow:0 0 0 12px rgba(13,27,62,0.08),0 0 0 24px rgba(13,27,62,0.04);">
+          <div style="font-size:28px;margin-bottom:4px;">⚡</div>
+          <div style="font-family:'Playfair Display',Georgia,serif;font-size:13px;font-weight:700;color:#ffffff;line-height:1.3;text-align:center;padding:0 12px;">Modelo de<br>Negócio<br>Digital</div>
+        </div>
+      </div>
+
+      <!-- RAIOS: 6 cards em grid 3x2 -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;position:relative;z-index:1;">
+
+        <div style="background:#ffffff;border:0.5px solid #1A3A6E;border-radius:14px;padding:1.1rem;text-align:center;box-shadow:0 2px 12px rgba(13,27,62,0.06);">
+          <div style="font-size:26px;margin-bottom:6px;">📍</div>
+          <div style="font-size:12px;font-weight:500;color:#0A2960;margin-bottom:3px;">Posicionamento</div>
+          <div style="font-size:11px;color:#4A7FD4;font-weight:300;line-height:1.5;">Mensagem única no digital</div>
+        </div>
+
+        <div style="background:#ffffff;border:0.5px solid #1A3A6E;border-radius:14px;padding:1.1rem;text-align:center;box-shadow:0 2px 12px rgba(13,27,62,0.06);">
+          <div style="font-size:26px;margin-bottom:6px;">🧪</div>
+          <div style="font-size:12px;font-weight:500;color:#0A2960;margin-bottom:3px;">Método autoral</div>
+          <div style="font-size:11px;color:#4A7FD4;font-weight:300;line-height:1.5;">Conhecimento em produto</div>
+        </div>
+
+        <div style="background:#ffffff;border:0.5px solid #1A3A6E;border-radius:14px;padding:1.1rem;text-align:center;box-shadow:0 2px 12px rgba(13,27,62,0.06);">
+          <div style="font-size:26px;margin-bottom:6px;">🌐</div>
+          <div style="font-size:12px;font-weight:500;color:#0A2960;margin-bottom:3px;">Rede social pronta</div>
+          <div style="font-size:11px;color:#4A7FD4;font-weight:300;line-height:1.5;">Bio, feed e destaques</div>
+        </div>
+
+        <div style="background:#ffffff;border:0.5px solid #4A7FD4;border-radius:14px;padding:1.1rem;text-align:center;box-shadow:0 2px 12px rgba(13,27,62,0.06);">
+          <div style="font-size:26px;margin-bottom:6px;">🎯</div>
+          <div style="font-size:12px;font-weight:500;color:#1A3A6E;margin-bottom:3px;">Audiência qualificada</div>
+          <div style="font-size:11px;color:#4A7FD4;font-weight:300;line-height:1.5;">Pessoas certas, na hora certa</div>
+        </div>
+
+        <div style="background:#ffffff;border:0.5px solid #4A7FD4;border-radius:14px;padding:1.1rem;text-align:center;box-shadow:0 2px 12px rgba(13,27,62,0.06);">
+          <div style="font-size:26px;margin-bottom:6px;">💡</div>
+          <div style="font-size:12px;font-weight:500;color:#1A3A6E;margin-bottom:3px;">Ofertas estratégicas</div>
+          <div style="font-size:11px;color:#4A7FD4;font-weight:300;line-height:1.5;">Produtos com intenção clara</div>
+        </div>
+
+        <div style="background:#0D1B3E;border-radius:14px;padding:1.1rem;text-align:center;box-shadow:0 4px 20px rgba(13,27,62,0.2);">
+          <div style="font-size:26px;margin-bottom:6px;">🚀</div>
+          <div style="font-size:12px;font-weight:500;color:#ffffff;margin-bottom:3px;">Vendas com autoridade</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.6);font-weight:300;line-height:1.5;">Resultado com posicionamento</div>
+        </div>
+
+      </div>
+
+      <!-- Linha conectora decorativa -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:1.5rem;opacity:0.4;">
+        <div style="width:40px;height:1px;background:#1A3A6E;"></div>
+        <div style="width:6px;height:6px;border-radius:50%;background:#1A3A6E;"></div>
+        <div style="width:6px;height:6px;border-radius:50%;background:#1A3A6E;"></div>
+        <div style="width:6px;height:6px;border-radius:50%;background:#1A3A6E;"></div>
+        <div style="width:40px;height:1px;background:#1A3A6E;"></div>
+      </div>
+      <p style="text-align:center;font-size:11px;color:#6B7FA0;margin-top:0.75rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;">As 12 etapas constroem cada uma dessas dimensões</p>
+
+    </div>
+  </div>
+
+<div class="etapas-grid">
+
+      <div class="etapa-card">
+        <span class="etapa-num">01</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Manifesto Editorial · Fatia de Subnicho</p>
+          <p class="etapa-desc">Sua mensagem é única e deve ser comunicada de forma única. Posicionamento claro desde o início.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card">
+        <span class="etapa-num">02</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Método Autoral · Brainstorming</p>
+          <p class="etapa-desc">Transforme seu conhecimento em método e seja mentora com liberdade.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card">
+        <span class="etapa-num">03</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Produtos do Método</p>
+          <p class="etapa-desc">Defina os produtos que nascem do seu método com clareza e intenção.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card">
+        <span class="etapa-num">04</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Metodologia de Entrega Escalável</p>
+          <p class="etapa-desc">Organize sua entrega para escalar sem depender só do seu tempo.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card">
+        <span class="etapa-num">05</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Método na Plataforma</p>
+          <p class="etapa-desc">Design, gravação e estrutura — seu método ganha forma e encontra sua casa digital.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card">
+        <span class="etapa-num">06</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Edição e Hospedagem</p>
+          <p class="etapa-desc">Seus conteúdos ganham acabamento e encontram sua casa na plataforma.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card">
+        <span class="etapa-num">07</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Validação do Método</p>
+          <p class="etapa-desc">Hora de testar, ajustar e fortalecer sua solução principal.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card">
+        <span class="etapa-num">08</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Minha Oferta</p>
+          <p class="etapa-desc">Construa a apresentação do seu produto com narrativa, estrutura e clareza para vender.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card">
+        <span class="etapa-num">09</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Perfil Pronto · Bio e Fixados</p>
+          <p class="etapa-desc">Sua marca pessoal com causa, propósito e identidade no digital.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card">
+        <span class="etapa-num">10</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Perfil Pronto · Destaques</p>
+          <p class="etapa-desc">Cada destaque conta uma parte da sua história e convida ao próximo passo.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card">
+        <span class="etapa-num">11</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Perfil Pronto · Feed</p>
+          <p class="etapa-desc">12 primeiros conteúdos com método — seu perfil tem presença real.</p>
+        </div>
+      </div>
+
+      <div class="etapa-card final">
+        <span class="etapa-num">12</span>
+        <div class="etapa-body">
+          <p class="etapa-title">Meu Projeto Digital ✦</p>
+          <p class="etapa-desc">Coletiva de conclusão — você chegou, seu projeto existe, os próximos passos começam. Este é o seu marco.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PAINEL 3: CASOS DE SUCESSO -->
+<div class="tab-panel" id="panel-casos">
+  <div class="section">
+    <p class="section-eyebrow">Seção 03</p>
+    <h2 class="section-title">Quem já<br><em>construiu comigo</em></h2>
+    <p class="section-sub">Projetos reais, construídos do zero. Cada uma saiu com método, produto e presença.</p>
+
+    <div class="casos-grid">
+
+      <div class="caso-card">
+        <div class="caso-foto">
+          <span class="caso-foto-placeholder">👤</span>
+        </div>
+        <div class="caso-info">
+          <p class="caso-nicho">Em breve</p>
+          <p class="caso-nome">Nome da aluna</p>
+          <p class="caso-resultado caso-placeholder-text">Resultado e transformação em breve</p>
+        </div>
+      </div>
+
+      <div class="caso-card">
+        <div class="caso-foto">
+          <span class="caso-foto-placeholder">👤</span>
+        </div>
+        <div class="caso-info">
+          <p class="caso-nicho">Em breve</p>
+          <p class="caso-nome">Nome da aluna</p>
+          <p class="caso-resultado caso-placeholder-text">Resultado e transformação em breve</p>
+        </div>
+      </div>
+
+      <div class="caso-card">
+        <div class="caso-foto">
+          <span class="caso-foto-placeholder">👤</span>
+        </div>
+        <div class="caso-info">
+          <p class="caso-nicho">Em breve</p>
+          <p class="caso-nome">Nome da aluna</p>
+          <p class="caso-resultado caso-placeholder-text">Resultado e transformação em breve</p>
+        </div>
+      </div>
+
+      <div class="caso-card">
+        <div class="caso-foto">
+          <span class="caso-foto-placeholder">👤</span>
+        </div>
+        <div class="caso-info">
+          <p class="caso-nicho">Em breve</p>
+          <p class="caso-nome">Nome da aluna</p>
+          <p class="caso-resultado caso-placeholder-text">Resultado e transformação em breve</p>
+        </div>
+      </div>
+
+      <div class="caso-card">
+        <div class="caso-foto">
+          <span class="caso-foto-placeholder">👤</span>
+        </div>
+        <div class="caso-info">
+          <p class="caso-nicho">Em breve</p>
+          <p class="caso-nome">Nome da aluna</p>
+          <p class="caso-resultado caso-placeholder-text">Resultado e transformação em breve</p>
+        </div>
+      </div>
+
+      <div class="caso-card">
+        <div class="caso-foto">
+          <span class="caso-foto-placeholder">👤</span>
+        </div>
+        <div class="caso-info">
+          <p class="caso-nicho">Em breve</p>
+          <p class="caso-nome">Nome da aluna</p>
+          <p class="caso-resultado caso-placeholder-text">Resultado e transformação em breve</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PAINEL 4: PAGAMENTO -->
+<div class="tab-panel" id="panel-pagamento">
+  <div class="section">
+    <p class="section-eyebrow">Seção 04</p>
+    <h2 class="section-title">O que está<br><em>incluído</em></h2>
+    <p class="section-sub">Tudo que você precisa para construir seu projeto digital do zero — com suporte real em cada etapa.</p>
+
+    <div class="entregas-grid">
+
+      <div class="entrega-item">
+        <div class="entrega-icon">🚀</div>
+        <p class="entrega-text">1 encontro de start no projeto — antes de qualquer passo, a gente desenha o caminho junto</p>
+      </div>
+
+      <div class="entrega-item">
+        <div class="entrega-icon">💬</div>
+        <p class="entrega-text">Suporte via WhatsApp individual durante todo o processo — grupo do projeto com todas as informações organizadas</p>
+      </div>
+
+      <div class="entrega-item">
+        <div class="entrega-icon">🎓</div>
+        <p class="entrega-text">Acesso aos encontros coletivos como aluna modelo — você aprende e é referência ao mesmo tempo</p>
+      </div>
+
+      <div class="entrega-item">
+        <div class="entrega-icon">📱</div>
+        <p class="entrega-text">App do programa Meu Projeto Digital com as 12 etapas — seu método na palma da mão</p>
+      </div>
+
+      <div class="entrega-item">
+        <div class="entrega-icon">🎬</div>
+        <p class="entrega-text">Aulas de orientação e técnicas específicas gravadas na plataforma — acesso permanente</p>
+      </div>
+
+      <div class="entrega-item">
+        <div class="entrega-icon">🧊</div>
+        <p class="entrega-text">Acesso ao App Cubo Mágico <span class="badge">incluso</span></p>
+      </div>
+
+      <div class="entrega-item">
+        <div class="entrega-icon">✨</div>
+        <p class="entrega-text">Acesso à metodologia Destaques Narrativos <span class="badge">incluso</span></p>
+      </div>
+
+      <div class="entrega-item">
+        <div class="entrega-icon">🏆</div>
+        <p class="entrega-text">1 encontro de conclusão de projeto — coletiva de comemoração e orientação dos próximos passos para viver do digital</p>
+      </div>
+
+      <div style="grid-column: span 2; margin-top: 6px; background: linear-gradient(135deg, #0D1B3E 0%, #1A3A6E 60%, #0D1B3E 100%); border: 1px solid rgba(201,168,76,0.5); border-radius: 14px; padding: 1.5rem 1.75rem; position: relative; overflow: hidden;">
+
+        <!-- brilho decorativo -->
+        <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.18) 0%,transparent 70%);pointer-events:none;"></div>
+        <div style="position:absolute;bottom:-30px;left:-20px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(201,168,76,0.1) 0%,transparent 70%);pointer-events:none;"></div>
+
+        <div style="display:flex;align-items:center;gap:1.25rem;position:relative;z-index:1;">
+          <div style="flex-shrink:0;width:56px;height:56px;border-radius:50%;background:rgba(201,168,76,0.15);border:1px solid rgba(201,168,76,0.4);display:flex;align-items:center;justify-content:center;font-size:24px;">⏳</div>
+          <div style="flex:1;">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:0.4rem;">
+              <span style="font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;color:#ffffff;">6 meses</span>
+              <span style="font-size:13px;color:rgba(255,255,255,0.4);font-weight:300;">de mentoria</span>
+              <span style="background:rgba(201,168,76,0.2);border:0.5px solid rgba(201,168,76,0.5);border-radius:20px;padding:2px 12px;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#C9A84C;font-weight:500;">+ 2 meses bônus</span>
+            </div>
+            <p style="font-size:12px;color:rgba(255,255,255,0.55);font-weight:300;line-height:1.55;">Para imprevistos da vida real — você não abandona o projeto no meio do caminho. Você chega até o fim.</p>
+          </div>
+        </div>
+
+        <!-- linha dourada inferior -->
+        <div style="position:absolute;bottom:0;left:10%;right:10%;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,0.4),transparent);"></div>
+      </div>
+
+    </div>
+
+    <!-- VALOR + PLANOS -->
+    <div style="margin-top:2.5rem;padding-top:2rem;border-top:0.5px solid var(--line);">
+
+      <div style="text-align:center;margin-bottom:2rem;">
+        <p style="font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:0.75rem;">Investimento</p>
+        <p style="font-family:'Playfair Display',Georgia,serif;font-size:clamp(36px,6vw,52px);font-weight:700;color:#0D1B3E;line-height:1;">
+          <span style="font-size:18px;font-weight:400;opacity:0.5;vertical-align:super;margin-right:4px;">R$</span>4.000
+        </p>
+        <p style="font-size:13px;color:var(--muted);font-weight:300;margin-top:0.4rem;">Escolha a forma que faz mais sentido para você</p>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.1);border:0.5px solid rgba(201,168,76,0.3);border-radius:30px;padding:5px 18px;margin-top:0.75rem;">
+          <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#9a7a2a;font-weight:500;">✦ 6 meses + 2 meses bônus</span>
+        </div>
+      </div>
+
+      <!-- PLANOS -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+
+        <!-- Plano 1 -->
+        <div style="background:#ffffff;border:0.5px solid var(--line);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <div>
+            <p style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:0.3rem;">Plano 1 · Cartão</p>
+            <p style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:#0D1B3E;">12x de R$ 413,69</p>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin-top:2px;">Parcelamento total no cartão</p>
+          </div>
+          <a href="#" style="display:inline-block;background:#1E7A4A;color:#ffffff;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:10px 22px;border-radius:8px;white-space:nowrap;">Quero este →</a>
+        </div>
+
+        <!-- Plano 2 -->
+        <div style="background:#ffffff;border:0.5px solid var(--line);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <div>
+            <p style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:0.3rem;">Plano 2 · Entrada + Cartão</p>
+            <p style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:#0D1B3E;">R$ 1.000 <span style="font-size:14px;font-weight:400;color:var(--muted);">pix</span> + 12x de R$ 310,27</p>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin-top:2px;">Entrada via Pix + restante no cartão</p>
+          </div>
+          <a href="#" style="display:inline-block;background:#1E7A4A;color:#ffffff;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:10px 22px;border-radius:8px;white-space:nowrap;">Quero este →</a>
+        </div>
+
+        <!-- Plano 3 -->
+        <div style="background:#ffffff;border:0.5px solid var(--line);border-radius:12px;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <div>
+            <p style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:0.3rem;">Plano 3 · Entrada + Cartão</p>
+            <p style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:#0D1B3E;">R$ 2.000 <span style="font-size:14px;font-weight:400;color:var(--muted);">pix</span> + 12x de R$ 206,85</p>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin-top:2px;">Maior entrada, menor parcela mensal</p>
+          </div>
+          <a href="#" style="display:inline-block;background:#1E7A4A;color:#ffffff;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:10px 22px;border-radius:8px;white-space:nowrap;">Quero este →</a>
+        </div>
+
+        <!-- Plano 4 · Secreto -->
+        <div id="plano-secreto" style="display:none;background:#ffffff;border:0.5px solid var(--line);border-radius:12px;padding:1.25rem 1.5rem;display:none;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <div>
+            <p style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:0.3rem;">Plano 4 · Confio em você</p>
+            <p style="font-family:'Playfair Display',Georgia,serif;font-size:22px;font-weight:700;color:#0D1B3E;">R$ 2.000 <span style="font-size:14px;font-weight:400;color:var(--muted);">entrada</span> + 6x de R$ 370,00</p>
+            <p style="font-size:12px;color:var(--muted);font-weight:300;margin-top:2px;">Entrada via Pix ou cartão + restante em boleto</p>
+          </div>
+          <a href="#" style="display:inline-block;background:#1E7A4A;color:#ffffff;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;padding:10px 22px;border-radius:8px;white-space:nowrap;">Quero este →</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="site-footer">
+  <p class="footer-logo">Caverna <em>Azul</em></p>
+  <p class="footer-sub">Projeto Digital · Jade Torres · Caverna das Guerreiras</p>
+</footer>
+
+<script>
+  function showTab(tab, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + tab).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: document.querySelector('.tabs-nav').offsetTop - 1, behavior: 'smooth' });
+  }
+</script>
+
+
+<!-- Chave secreta -->
+<div id="chave-btn" onclick="togglePlanoSecreto()" title="" style="position:fixed;bottom:24px;left:24px;width:44px;height:44px;border-radius:50%;background:#0D1B3E;border:0.5px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:999;box-shadow:0 4px 16px rgba(13,27,62,0.25);transition:transform 0.2s;">
+  <span style="font-size:18px;">🔑</span>
+</div>
+
+<script>
+  function togglePlanoSecreto() {
+    var el = document.getElementById('plano-secreto');
+    var btn = document.getElementById('chave-btn');
+    if (el.style.display === 'none' || el.style.display === '') {
+      el.style.display = 'flex';
+      btn.style.transform = 'rotate(20deg)';
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      el.style.display = 'none';
+      btn.style.transform = 'rotate(0deg)';
+    }
+  }
+</script>
+
+</body>
+</html>
